@@ -9,13 +9,20 @@ export default {
   ],
   theme: {
     extend: {
-      fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
-        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+      colors: {
+        page: 'var(--page)',
+        ink: 'var(--ink)',
+        muted: 'var(--muted)',
+        line: 'var(--line)',
+        cobalt: '#1F3BFF',
       },
-      animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+      spacing: {
+        gutter: 'clamp(20px, 5vw, 64px)',
+      },
+      fontFamily: {
+        sans: ['Archivo', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['ui-monospace', 'monospace'],
+        display: ['Archivo', 'system-ui', 'sans-serif'],
       },
     },
   },

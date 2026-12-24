@@ -3,7 +3,7 @@ export const portfolioData = {
     name: "Alex Morgan",
     monogram: "AM.",
     title: "Senior Frontend Engineer & UI/UX Designer",
-    tagline: "Building Digital Experiences through Clean Code & Minimal Design.",
+    tagline: "Aku bikin web yang gerak waktu disentuh. Kalimat ini masih contoh.",
     shortBio: "Crafting modern, accessible, and high-performance digital products with a strong emphasis on minimalist aesthetics and intuitive user experiences.",
     status: {
       available: true,

@@ -3,39 +3,65 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --page: #ffffff;
+    --ink: #000000;
+    --muted: #6b6b6b;
+    --line: #e4e4e4;
+  }
+
+  .dark {
+    --page: #000000;
+    --ink: #ffffff;
+    --muted: #9a9a9a;
+    --line: #262626;
+  }
+
+  /* Anchor berhenti di bawah navbar */
+  html {
+    scroll-padding-top: 64px;
+  }
+
   body {
-    @apply bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans tracking-tight antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply bg-page font-sans text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.55;
   }
 
   #root {
-    @apply min-h-screen w-full flex flex-col;
+    @apply flex min-h-screen w-full flex-col;
+  }
+
+  /* currentColor selalu kontras dengan latarnya, di kobalt maupun halaman */
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
   }
 }
 
-/* Custom subtle scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
+/* --dock: 0 di atas hero (putih), 1 setelah navbar punya latar sendiri. Digerakkan GSAP. */
+.site-header {
+  --dock: 0;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+.dock-color {
+  color: color-mix(in srgb, var(--ink) calc(var(--dock) * 100%), #ffffff);
 }
 
-::-webkit-scrollbar-thumb {
-  @apply bg-zinc-300 dark:bg-zinc-800 rounded-full;
+.dock-bg {
+  opacity: var(--dock);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-zinc-400 dark:bg-zinc-700;
-}
-
-/* Subtle dot background grid utility */
-.bg-grid-pattern {
-  background-size: 24px 24px;
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-}
-
-.dark .bg-grid-pattern {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+.belze-mark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: block;
+  transform-origin: 0 0;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
