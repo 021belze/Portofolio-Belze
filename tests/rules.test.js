@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { letterIndexAt, canMorph, shouldPlayIntro, introSeen, markIntroSeen, nextOpenId, copyText, letterBoxes, blocksLogoJump } from '../src/motion/rules.js'
+import { letterIndexAt, canMorph, shouldPlayIntro, introSeen, markIntroSeen, nextOpenId, copyText, letterBoxes, blocksLogoJump, landingStop } from '../src/motion/rules.js'
 
 const boxes = [
   { left: 0, right: 10, top: 0, bottom: 20 },
@@ -70,4 +70,15 @@ test('ketukan di logo besar tidak melompat ke atas halaman', () => {
   assert.equal(blocksLogoJump(1, 100, 800), true)
   assert.equal(blocksLogoJump(0, 0, 800), false) // dari keyboard
   assert.equal(blocksLogoJump(1, 700, 800), false) // logo sudah di navbar
+})
+
+test('geseran jari mendarat di titik berhenti tetangganya', () => {
+  // drag: bagian layar yang digeser (+ = maju), speed: tinggi layar per detik
+  assert.equal(landingStop({ index: 1, count: 5, drag: 0.2, speed: 0 }), 2)
+  assert.equal(landingStop({ index: 1, count: 5, drag: 0.03, speed: 0.9 }), 2) // jentikan pendek
+  assert.equal(landingStop({ index: 1, count: 5, drag: 0.05, speed: 0.1 }), 1) // ragu-ragu: kembali
+  assert.equal(landingStop({ index: 2, count: 5, drag: -0.2, speed: -1 }), 1)
+  assert.equal(landingStop({ index: 1, count: 5, drag: 0.3, speed: -0.9 }), 1) // berubah pikiran
+  assert.equal(landingStop({ index: 0, count: 5, drag: -0.5, speed: -2 }), 0)
+  assert.equal(landingStop({ index: 4, count: 5, drag: 0.5, speed: 2 }), 4)
 })

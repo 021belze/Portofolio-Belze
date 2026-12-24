@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../motion/gsap'
 import { ALTS, LETTERS } from '../motion/letters'
-import { MOTION, SCRUB } from '../motion/media'
+import { MOTION, MOTION_COMPACT, SCRUB } from '../motion/media'
 import { portfolioData } from '../data/portfolioData'
 import Clock from './Clock'
 import Hero from './Hero'
@@ -72,7 +72,10 @@ export default function Story() {
 
   useGSAP(
     () => {
-      gsap.matchMedia().add(MOTION, () => {
+      gsap.matchMedia().add({ motion: MOTION, compact: MOTION_COMPACT }, ({ conditions }) => {
+        if (!conditions.motion) return
+        // Di HP kartu terakhir langsung melebar begitu sampai, jadi cukup satu geseran
+        const openAt = conditions.compact ? 5.5 : 5.8
         const [hero, ...cards] = gsap.utils.toArray('.layer')
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
@@ -91,7 +94,7 @@ export default function Story() {
           const art = card.querySelector('.card-art [data-shape]')
 
           tl.fromTo(card, { yPercent: 105, rotation: 5 }, { yPercent: 0, rotation: 0, duration: 1, ease: 'power2.out' }, at)
-          tl.fromTo(card.querySelector('.card-ghost'), { yPercent: 25, rotation: -14 }, { yPercent: -12, rotation: 8, duration: 2.2 }, at)
+          tl.fromTo(card.querySelector('.card-ghost'), { yPercent: 25, rotation: -14 }, { yPercent: -12, rotation: 8, duration: 1.4 }, at)
           tl.to(art, { morphSVG: ALTS[CARDS[i].shape], duration: 0.7, ease: 'power2.inOut' }, at + 0.4)
           below.forEach((layer, j) => {
             const depth = below.length - j
@@ -104,9 +107,10 @@ export default function Story() {
 
         const last = cards.at(-1)
         // Panah berputar ke bawah, menunjuk ke Project yang naik dari bawah
-        tl.to(last.querySelector('.card-art'), { rotation: 90, duration: 0.6, ease: 'power2.inOut' }, 5.8)
-        tl.to(last, { '--open': 1, duration: 0.7, ease: 'power1.inOut' }, 5.8)
-        tl.to({}, { duration: 0.1 }, 6.5)
+        tl.to(last.querySelector('.card-art'), { rotation: 90, duration: 0.6, ease: 'power2.inOut' }, openAt)
+        tl.to(last, { '--open': 1, duration: conditions.compact ? 0.5 : 0.7, ease: 'power1.inOut' }, openAt)
+        // Panjang total harus 6.1 (HP) atau 6.6: titik berhenti di index.css dihitung dari sini
+        tl.to({}, { duration: 0.1 }, conditions.compact ? 6 : 6.5)
       })
     },
     { scope: rootRef },
@@ -116,6 +120,11 @@ export default function Story() {
     <section ref={rootRef} className="story">
       {/* Titik berhenti link "Tentang": saat kartu pertama sudah terpasang */}
       <span id="tentang" className="story-anchor" />
+      {/* Titik berhenti scroll: hero, lalu tiap kartu saat sudah terpasang (satuan timeline) */}
+      {[0, 2.1, 3.3, 4.5].map((at) => (
+        <span key={at} aria-hidden="true" className="snap-stop" style={{ '--at': at }} />
+      ))}
+      <span aria-hidden="true" className="snap-stop snap-stop-last" />
       <div className="story-stage">
         <Hero />
         {CARDS.map((card) => (

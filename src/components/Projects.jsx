@@ -83,6 +83,7 @@ export default function Projects() {
 
   return (
     <section ref={rootRef} id="project" className="projects bg-deep text-white">
+      <span aria-hidden="true" className="snap-stop" />
       <div className="projects-stage">
         <div className="flex items-end justify-between gap-6 px-gutter">
           <h2 className="card-title !mb-0">Project</h2>

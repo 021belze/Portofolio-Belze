@@ -61,3 +61,12 @@ export async function copyText(text, clipboard) {
     return false
   }
 }
+
+// Satu geseran memindahkan paling banyak satu titik berhenti.
+// Jentikan (speed) menang atas jarak (drag), supaya geseran pendek yang cepat tetap jalan.
+export function landingStop({ index, count, drag, speed }) {
+  let step = 0
+  if (Math.abs(speed) > 0.45) step = Math.sign(speed) === Math.sign(drag) ? Math.sign(speed) : 0
+  else if (Math.abs(drag) > 0.12) step = Math.sign(drag)
+  return Math.min(count - 1, Math.max(0, index + step))
+}

@@ -474,7 +474,7 @@
 
   .story-anchor {
     position: absolute;
-    top: 175svh;
+    top: calc(2.1 * 84.85svh);
   }
 
   .story-stage {
@@ -528,4 +528,39 @@
 /* Hindari satu kata tertinggal sendirian di baris terakhir */
 p {
   text-wrap: pretty;
+}
+
+/* ---------- Titik berhenti scroll ----------
+   Dibaca useStops. Satu satuan timeline = 84.85svh, di HP dan tablet 60svh
+   (560svh / 6.6 satuan dan 366svh / 6.1 satuan). */
+.snap-stop {
+  position: absolute;
+  top: calc(var(--at, 0) * 84.85svh);
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.snap-stop-last {
+  --at: 5.75;
+}
+
+/* Harus sama dengan MOTION_COMPACT di src/motion/media.js */
+@media (prefers-reduced-motion: no-preference) and (min-height: 500px) and (max-width: 1023.98px) {
+  .story {
+    height: 466svh;
+  }
+
+  .story-anchor {
+    top: 126svh;
+  }
+
+  .snap-stop {
+    top: calc(var(--at, 0) * 60svh);
+  }
+
+  .snap-stop-last {
+    --at: 6.1;
+  }
 }

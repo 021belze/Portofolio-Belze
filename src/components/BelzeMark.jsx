@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { gsap, ScrollTrigger, useGSAP, glideTo } from '../motion/gsap'
-import { MOTION, STILL, SCRUB } from '../motion/media'
+import { MOTION, STILL, SCRUB, storyUnit } from '../motion/media'
 import { LETTERS, ALTS, LINES } from '../motion/letters'
 import BelzeWord from './BelzeWord'
 import { letterIndexAt, letterBoxes, canMorph, blocksLogoJump, shouldPlayIntro, introSeen, markIntroSeen } from '../motion/rules'
@@ -133,7 +133,7 @@ export default function BelzeMark() {
             defaults: { ease: 'none' },
             scrollTrigger: {
               start: 0,
-              end: () => window.innerHeight * 0.6,
+              end: () => window.innerHeight * 0.7 * storyUnit(),
               scrub: SCRUB,
               invalidateOnRefresh: true,
               onUpdate: () => {

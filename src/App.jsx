@@ -4,6 +4,7 @@ import Story from './components/Story'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
 import { useDepth } from './motion/useDepth'
+import { useStops } from './motion/useStops'
 
 // localStorage bisa menolak (mode privat), jadi dibungkus
 function readTheme() {
@@ -19,6 +20,7 @@ function readTheme() {
 function App() {
   const [isDark, setIsDark] = useState(readTheme)
   useDepth()
+  useStops()
 
   useEffect(() => {
     const root = document.documentElement
