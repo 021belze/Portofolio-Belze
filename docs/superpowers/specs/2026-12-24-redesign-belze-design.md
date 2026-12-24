@@ -43,7 +43,7 @@ Dipilih "Huruf morph" karena cocok dengan HP menengah ke bawah dan keinginan mor
 ## Susunan halaman
 
 ```
-┌ BELZE(logo)                    Project  Kontak  Gelap ┐  navbar, tetap di atas
+┌ BELZE(logo)                    Project  Kontak    (☾) ┐  navbar, tetap di atas
 │▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ blok kobalt ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓│
 │▓  B E L Z E  (selebar layar)                          ▓│  hero, setinggi layar
 │▓  satu kalimat                                        ▓│
