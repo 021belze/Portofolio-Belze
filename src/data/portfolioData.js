@@ -25,7 +25,10 @@ export const portfolioData = {
 
   email: 'azriwoke@gmail.com',
 
-  socials: [{ name: 'GitHub', url: 'https://github.com/021belze' }],
+  socials: [
+    { name: 'GitHub', url: 'https://github.com/021belze' },
+    { name: 'Instagram', url: 'https://www.instagram.com/bellzeb0b/' },
+  ],
 
   projects: [
     {
