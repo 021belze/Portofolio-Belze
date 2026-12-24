@@ -105,7 +105,7 @@ Bentuk kedua: B lingkaran, E tiga garis, L segitiga, Z petir, E terakhir panah. 
 ## Perilaku lain
 
 - **Logo** adalah link ke atas halaman, bisa difokus keyboard, berlabel "Belze".
-- **Baris project** adalah tombol dengan `aria-expanded`. Satu terbuka pada satu waktu. Isinya deskripsi, daftar teknologi sebagai teks, link "Demo" dan "Kode". Link yang kosong tidak ditampilkan.
+- **Baris project** adalah tombol dengan `aria-expanded`. Satu terbuka pada satu waktu. Posisi ScrollTrigger dihitung ulang setelah baris terbuka atau tertutup. Isinya deskripsi, daftar teknologi sebagai teks, link "Demo" dan "Kode". Link yang kosong tidak ditampilkan.
 - **Anchor** `#project` dan `#kontak` diberi jarak setinggi navbar.
 - **Fokus keyboard** selalu terlihat.
 - **SEO:** judul tab "Belze", `h1` tersembunyi berisi "Belze", `lang` sesuai bahasa isi.
@@ -146,6 +146,7 @@ Cek bagian ini saat membaca:
 4. Empat kartu About, statistik, dan jam Jakarta dibuang.
 5. Intro cuma sekali per sesi tab.
 6. Tidak ada tombol CTA di hero.
+7. Teks web berbahasa Indonesia (`lang="id"`), seperti prototype.
 
 ## Diserahkan ke pembuat
 
