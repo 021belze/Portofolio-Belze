@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { letterIndexAt, canMorph, shouldPlayIntro, introSeen, markIntroSeen, nextOpenId, copyText } from '../src/motion/rules.js'
+import { letterIndexAt, canMorph, shouldPlayIntro, introSeen, markIntroSeen, nextOpenId, copyText, letterBoxes, blocksLogoJump } from '../src/motion/rules.js'
 
 const boxes = [
   { left: 0, right: 10, top: 0, bottom: 20 },
@@ -56,4 +56,18 @@ test('copyText', async () => {
   assert.equal(got, 'a@b.c')
   assert.equal(await copyText('x', undefined), false)
   assert.equal(await copyText('x', { writeText: async () => { throw new Error('x') } }), false)
+})
+
+test('kotak sentuh huruf dihitung dari ukuran logo di layar', () => {
+  const boxes = letterBoxes({ left: 100, top: 50, width: 268 }) // skala 0.5
+  assert.equal(boxes.length, 5)
+  assert.deepEqual(boxes[0], { left: 96.5, right: 154.5, top: 30, bottom: 140 })
+  assert.equal(boxes[1].left, 154.5)
+})
+
+test('ketukan di logo besar tidak melompat ke atas halaman', () => {
+  assert.equal(blocksLogoJump(1, 0, 800), true)
+  assert.equal(blocksLogoJump(1, 100, 800), true)
+  assert.equal(blocksLogoJump(0, 0, 800), false) // dari keyboard
+  assert.equal(blocksLogoJump(1, 700, 800), false) // logo sudah di navbar
 })

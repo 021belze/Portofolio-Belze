@@ -76,3 +76,9 @@
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* Logo di-scale GSAP, jadi garis fokus dibagi skalanya supaya tetap 3px di layar */
+.belze-mark:focus-visible {
+  outline-width: calc(3px / var(--mark-scale, 1));
+  outline-offset: calc(3px / var(--mark-scale, 1));
+}

@@ -1,4 +1,6 @@
 // Aturan murni (tanpa DOM) supaya bisa diuji dengan node:test
+import { WIDTHS, OFFSETS, LETTER_HEIGHT } from './letters.js'
+
 const INTRO_KEY = 'belze-intro'
 const MORPH_ZONE = 0.15
 
@@ -8,6 +10,23 @@ export function letterIndexAt(x, y, boxes) {
 
 export function canMorph(scrollY, viewportHeight) {
   return scrollY <= viewportHeight * MORPH_ZONE
+}
+
+// Kotak sentuh tiap huruf dari posisi logo di layar. Sengaja tidak pakai getScreenCTM:
+// di sebagian Safari hasilnya salah kalau induknya di-scale lewat CSS.
+export function letterBoxes({ left, top, width }) {
+  const scale = width / (OFFSETS[4] + WIDTHS[4])
+  return WIDTHS.map((letterWidth, i) => ({
+    left: left + (OFFSETS[i] - 7) * scale,
+    right: left + (OFFSETS[i] + letterWidth + 7) * scale,
+    top: top - 20,
+    bottom: top + LETTER_HEIGHT * scale + 20,
+  }))
+}
+
+// Ketukan (detail > 0) saat huruf masih besar itu untuk morph, bukan untuk pindah halaman
+export function blocksLogoJump(clickDetail, scrollY, viewportHeight) {
+  return clickDetail !== 0 && canMorph(scrollY, viewportHeight)
 }
 
 export function shouldPlayIntro({ scrollY, hash, seen }) {

@@ -3,6 +3,7 @@ import { gsap, ScrollTrigger, useGSAP } from '../motion/gsap'
 
 export default function ProjectRow({ project, open, onToggle }) {
   const panelRef = useRef(null)
+  const wasOpened = useRef(false)
   const panelId = `${project.id}-detail`
   const links = [
     ['Demo', project.liveUrl],
@@ -11,6 +12,9 @@ export default function ProjectRow({ project, open, onToggle }) {
 
   useGSAP(
     () => {
+      // Baris yang belum pernah dibuka tidak perlu dianimasikan saat halaman dimuat
+      if (!open && !wasOpened.current) return
+      wasOpened.current = true
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       // Selalu tween (juga saat menutup) supaya klik cepat tidak menyisakan baris setengah terbuka
       gsap.to(panelRef.current, {
@@ -19,7 +23,8 @@ export default function ProjectRow({ project, open, onToggle }) {
         duration: reduce ? 0 : 0.5,
         ease: 'power2.inOut',
         overwrite: true,
-        onComplete: () => ScrollTrigger.refresh(),
+        // true = tunggu scroll berhenti, supaya geseran jari tidak terpotong
+        onComplete: () => ScrollTrigger.refresh(true),
       })
     },
     { dependencies: [open] },

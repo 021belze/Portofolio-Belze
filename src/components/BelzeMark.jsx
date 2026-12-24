@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '../motion/gsap'
-import { LETTERS, ALTS, LINES, WIDTHS, OFFSETS, VIEWBOX, LETTER_HEIGHT } from '../motion/letters'
-import { letterIndexAt, canMorph, shouldPlayIntro, introSeen, markIntroSeen } from '../motion/rules'
+import { LETTERS, ALTS, LINES, OFFSETS, VIEWBOX } from '../motion/letters'
+import { letterIndexAt, letterBoxes, canMorph, blocksLogoJump, shouldPlayIntro, introSeen, markIntroSeen } from '../motion/rules'
 
 function sessionStore() {
   try {
@@ -34,10 +34,12 @@ export default function BelzeMark() {
       mark.style.height = `${box.height}px`
     }
     const showLetters = () => paths.forEach((path, i) => path.setAttribute('d', LETTERS[i]))
+    const dockScale = () => navBox().width / heroBox().width
 
     sizeMark()
     ScrollTrigger.addEventListener('refreshInit', sizeMark)
-    document.fonts.ready.then(() => ScrollTrigger.refresh())
+    // true = tunggu scroll berhenti, supaya geseran jari tidak terpotong
+    document.fonts.ready.then(() => ScrollTrigger.refresh(true))
 
     const mm = gsap.matchMedia()
     mm.add(
@@ -47,7 +49,8 @@ export default function BelzeMark() {
           showLetters()
           const place = (docked) => {
             const to = docked ? navBox() : heroBox()
-            gsap.set(mark, { x: to.x, y: to.y, scale: to.width / heroBox().width })
+            const scale = to.width / heroBox().width
+            gsap.set(mark, { x: to.x, y: to.y, scale, '--mark-scale': scale })
             gsap.set(header, { '--dock': docked ? 1 : 0 })
           }
           ScrollTrigger.create({
@@ -97,26 +100,18 @@ export default function BelzeMark() {
             gsap.to(paths[active], { morphSVG: ALTS[active], duration: 0.45, ease: 'power3.out', overwrite: true })
           }
         }
-        const letterBoxes = () =>
-          paths.map((path, i) => {
-            const m = path.getScreenCTM()
-            return {
-              left: m.e - 7 * m.a,
-              right: m.e + (WIDTHS[i] + 7) * m.a,
-              top: m.f - 20,
-              bottom: m.f + LETTER_HEIGHT * m.d + 20,
-            }
-          })
         const onPoint = (event) => {
           if (!ready || !canMorph(window.scrollY, window.innerHeight)) return setActive(-1)
-          return setActive(letterIndexAt(event.clientX, event.clientY, letterBoxes()))
+          return setActive(letterIndexAt(event.clientX, event.clientY, letterBoxes(mark.getBoundingClientRect())))
         }
         const release = () => setActive(-1)
         const onUp = (event) => {
           if (event.pointerType !== 'mouse') release()
         }
 
-        // Scroll: logo besar mengecil ke navbar
+        // Scroll: logo besar mengecil ke navbar.
+        // --mark-scale ikut di-tween supaya CSS bisa menjaga garis fokus tetap 3px,
+        // termasuk setelah ScrollTrigger menghitung ulang.
         gsap
           .timeline({
             defaults: { ease: 'none' },
@@ -132,8 +127,8 @@ export default function BelzeMark() {
           })
           .fromTo(
             mark,
-            { x: () => heroBox().x, y: () => heroBox().y, scale: 1 },
-            { x: () => navBox().x, y: () => navBox().y, scale: () => navBox().width / heroBox().width },
+            { x: () => heroBox().x, y: () => heroBox().y, scale: 1, '--mark-scale': 1 },
+            { x: () => navBox().x, y: () => navBox().y, scale: dockScale, '--mark-scale': dockScale },
             0,
           )
           .fromTo(header, { '--dock': 0 }, { '--dock': 1 }, 0)
@@ -168,6 +163,9 @@ export default function BelzeMark() {
       aria-label="Belze, ke atas"
       draggable={false}
       onContextMenu={(event) => event.preventDefault()}
+      onClick={(event) => {
+        if (blocksLogoJump(event.detail, window.scrollY, window.innerHeight)) event.preventDefault()
+      }}
       className="belze-mark dock-color"
     >
       <svg viewBox={VIEWBOX} className="block h-full w-full overflow-visible" aria-hidden="true">

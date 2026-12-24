@@ -38,8 +38,8 @@ function App() {
       <Navbar isDark={isDark} toggleDarkMode={toggleDarkMode} />
       <main>
         <Hero />
-        <About />
         <Projects />
+        <About />
         <Contact />
       </main>
     </div>
