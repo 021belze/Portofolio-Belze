@@ -59,7 +59,7 @@ export const portfolioData = {
       description:
         'Portofolio yang lagi kamu buka. Lima huruf BELZE digambar sendiri, lalu dipakai terus: jadi logo, gambar kartu, sampai penutup halaman.',
       tags: ['React', 'GSAP', 'Tailwind'],
-      liveUrl: '',
+      liveUrl: 'https://021belze.github.io/Portofolio-Belze/',
       githubUrl: 'https://github.com/021belze/Portofolio-Belze',
     },
   ],
