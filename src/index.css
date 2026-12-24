@@ -39,6 +39,17 @@
   }
 }
 
+@layer components {
+  .section-title {
+    margin-bottom: 40px;
+    font-size: clamp(32px, 6vw, 72px);
+    font-stretch: 112%;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+}
+
 /* --dock: 0 di atas hero (putih), 1 setelah navbar punya latar sendiri. Digerakkan GSAP. */
 .site-header {
   --dock: 0;
