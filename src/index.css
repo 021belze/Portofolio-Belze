@@ -8,6 +8,8 @@
     --ink: #000000;
     --muted: #6b6b6b;
     --line: #e4e4e4;
+    --deep: #000000;
+    --pill: #ffffff;
   }
 
   .dark {
@@ -15,11 +17,13 @@
     --ink: #ffffff;
     --muted: #9a9a9a;
     --line: #262626;
+    --deep: #1c1c1c;
+    --pill: #333333;
   }
 
-  /* Anchor berhenti di bawah navbar */
+  /* Lebar halaman tidak berubah saat detail project mengunci scroll */
   html {
-    scroll-padding-top: 64px;
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -39,38 +43,70 @@
   }
 }
 
-@layer components {
-  .section-title {
-    margin-bottom: 40px;
-    font-size: clamp(32px, 6vw, 72px);
-    font-stretch: 112%;
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-  }
-}
-
-/* --dock: 0 di atas hero (putih), 1 setelah navbar punya latar sendiri. Digerakkan GSAP. */
+/* ---------- Navbar ----------
+   --dock 0: selebar layar di atas hero. 1: pill di tengah.
+   --mini 1: pill kecil selama bagian Project. Keduanya digerakkan GSAP. */
 .site-header {
   --dock: 0;
+  --mini: 0;
+  --pill-w: min(100% - 24px, 640px);
+  --mini-w: 250px;
+  /* Pill dan warna logo berganti bersamaan di ujung, selagi latarnya masih kobalt */
+  --pill-in: clamp(0, (var(--dock) - 0.86) * 8, 1);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  pointer-events: none;
 }
 
-.dock-color {
-  color: color-mix(in srgb, var(--ink) calc(var(--dock) * 100%), #ffffff);
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: calc(100% + (var(--pill-w) - 100%) * var(--dock) + (var(--mini-w) - var(--pill-w)) * var(--mini));
+  height: calc(72px - 16px * var(--dock));
+  margin: calc(12px * var(--dock)) auto 0;
+  padding: 0 calc(clamp(20px, 5vw, 64px) * (1 - var(--dock)) + 20px * var(--dock));
+  color: color-mix(in srgb, var(--ink) calc(var(--pill-in) * 100%), #ffffff);
+  pointer-events: auto;
 }
 
-.dock-bg {
-  opacity: var(--dock);
+.pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--pill);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.22);
+  opacity: var(--pill-in);
+}
+
+.pill-links {
+  opacity: calc(1 - var(--mini) * 2);
+}
+
+.pill-menu {
+  opacity: calc(var(--mini) * 2 - 1);
+}
+
+/* Logo ikut bergeser saat pill mengecil dari kedua sisi */
+.mark-shift {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: 0;
+  transform: translateX(calc((var(--pill-w) - var(--mini-w)) / 2 * var(--mini)));
 }
 
 .belze-mark {
-  position: fixed;
+  position: absolute;
+  pointer-events: auto;
+  color: color-mix(in srgb, var(--ink) calc(var(--pill-in) * 100%), #ffffff);
   top: 0;
   left: 0;
   z-index: 10;
   display: block;
   transform-origin: 0 0;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -81,4 +117,195 @@
 .belze-mark:focus-visible {
   outline-width: calc(3px / var(--mark-scale, 1));
   outline-offset: calc(3px / var(--mark-scale, 1));
+}
+
+/* ---------- Kartu ----------
+   Tiap lapisan selebar layar dan dipotong jadi kartu.
+   --open 0: kartu. 1: memenuhi layar. */
+.layer {
+  --open: 0;
+  --ct: 84px;
+  --cx: max(clamp(12px, 4vw, 48px), (100% - 1240px) / 2);
+  --cb: 20px;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  transform-origin: 50% var(--ct);
+  clip-path: inset(
+    calc(var(--ct) * (1 - var(--open))) calc(var(--cx) * (1 - var(--open))) calc(var(--cb) * (1 - var(--open)))
+    round calc(32px * (1 - var(--open)))
+  );
+}
+
+.layer-hero {
+  --open: 1;
+}
+
+.layer-card {
+  display: flex;
+  padding: var(--ct) var(--cx) var(--cb);
+}
+
+.card-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.card-title {
+  position: relative;
+  margin-bottom: 20px;
+  max-width: 9ch;
+  font-size: clamp(44px, 8.4vw, 124px);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.card-lead {
+  max-width: 26ch;
+  font-size: clamp(20px, 2.4vw, 32px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.card-art {
+  position: absolute;
+  right: clamp(20px, 5vw, 72px);
+  bottom: clamp(20px, 5vw, 64px);
+  height: 74%;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .card-art {
+    top: 50%;
+    bottom: auto;
+    height: 34%;
+    transform: translateY(-50%);
+  }
+}
+
+/* ---------- Project ---------- */
+.projects-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 96px 0 28px;
+}
+
+.projects-scroller {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.projects-track {
+  display: flex;
+  gap: clamp(14px, 2vw, 28px);
+  width: max-content;
+  padding: 28px clamp(20px, 5vw, 64px);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  width: min(78vw, 420px);
+  min-height: 380px;
+  padding: 28px;
+  border-radius: 28px;
+  scroll-snap-align: center;
+  cursor: pointer;
+}
+
+.project-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Kontak ---------- */
+.contact {
+  position: relative;
+  z-index: 10;
+}
+
+.contact-panel {
+  --open: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  clip-path: inset(0 calc(3% * (1 - var(--open))) 0 round calc(56px * (1 - var(--open))));
+}
+
+/* ---------- Bagian yang menempel dan menyambung ----------
+   Tanpa ini (reduced motion atau layar sangat pendek) semua mengalir biasa.
+   Harus sama dengan MOTION di src/motion/media.js. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
+  .story {
+    position: relative;
+    height: 660svh;
+  }
+
+  .story-anchor {
+    position: absolute;
+    top: 175svh;
+  }
+
+  .story-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .story-stage .layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+
+  /* 100svh layar + jarak geser + 100svh saat ditutup Kontak */
+  .projects {
+    position: relative;
+    height: calc(200svh + var(--distance, 0px));
+  }
+
+  .projects-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .contact {
+    margin-top: -100svh;
+  }
+
+  @media (min-width: 1024px) {
+    .projects-scroller {
+      overflow: hidden;
+      scroll-snap-type: none;
+    }
+  }
 }

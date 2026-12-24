@@ -10,6 +10,10 @@ export default {
         muted: 'var(--muted)',
         line: 'var(--line)',
         cobalt: '#1F3BFF',
+        sun: '#FFC21A',
+        sky: '#BFD0FF',
+        coral: '#FF6A45',
+        deep: 'var(--deep)',
       },
       spacing: {
         gutter: 'clamp(20px, 5vw, 64px)',

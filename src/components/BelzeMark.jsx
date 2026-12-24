@@ -1,5 +1,6 @@
 import { useRef } from 'react'
-import { gsap, ScrollTrigger, useGSAP } from '../motion/gsap'
+import { gsap, ScrollTrigger, useGSAP, glideTo } from '../motion/gsap'
+import { MOTION, STILL, SCRUB } from '../motion/media'
 import { LETTERS, ALTS, LINES, OFFSETS, VIEWBOX } from '../motion/letters'
 import { letterIndexAt, letterBoxes, canMorph, blocksLogoJump, shouldPlayIntro, introSeen, markIntroSeen } from '../motion/rules'
 
@@ -23,12 +24,26 @@ export default function BelzeMark() {
     const heroSlot = document.getElementById('hero-slot')
     const navSlot = document.getElementById('nav-slot')
 
-    const heroBox = () => {
-      const rect = heroSlot.getBoundingClientRect()
-      return { x: rect.left, y: rect.top + window.scrollY, width: rect.width, height: rect.height }
+    // offset, bukan getBoundingClientRect: hero menempel dan menyusut saat scroll
+    const heroBox = () => ({
+      x: heroSlot.offsetLeft,
+      y: heroSlot.offsetTop,
+      width: heroSlot.offsetWidth,
+      height: heroSlot.offsetHeight,
+    })
+    // Posisi slot saat navbar sudah jadi pill penuh, diukur sekali tiap refresh
+    let docked
+    const navBox = () => docked
+    const measureDocked = () => {
+      const { style } = header
+      const before = ['--dock', '--mini'].map((name) => [name, style.getPropertyValue(name)])
+      style.setProperty('--dock', '1')
+      style.setProperty('--mini', '0')
+      docked = navSlot.getBoundingClientRect()
+      before.forEach(([name, value]) => (value ? style.setProperty(name, value) : style.removeProperty(name)))
     }
-    const navBox = () => navSlot.getBoundingClientRect()
     const sizeMark = () => {
+      measureDocked()
       const box = heroBox()
       mark.style.width = `${box.width}px`
       mark.style.height = `${box.height}px`
@@ -43,15 +58,15 @@ export default function BelzeMark() {
 
     const mm = gsap.matchMedia()
     mm.add(
-      { motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-reduced-motion: reduce)' },
+      { motion: MOTION, reduce: STILL },
       (context) => {
         if (context.conditions.reduce) {
           showLetters()
-          const place = (docked) => {
-            const to = docked ? navBox() : heroBox()
+          const place = (isDocked) => {
+            const to = isDocked ? navBox() : heroBox()
             const scale = to.width / heroBox().width
             gsap.set(mark, { x: to.x, y: to.y, scale, '--mark-scale': scale })
-            gsap.set(header, { '--dock': docked ? 1 : 0 })
+            gsap.set(header, { '--dock': isDocked ? 1 : 0 })
           }
           ScrollTrigger.create({
             start: 40,
@@ -118,7 +133,7 @@ export default function BelzeMark() {
             scrollTrigger: {
               start: 0,
               end: () => window.innerHeight * 0.6,
-              scrub: true,
+              scrub: SCRUB,
               invalidateOnRefresh: true,
               onUpdate: () => {
                 if (!canMorph(window.scrollY, window.innerHeight)) release()
@@ -156,6 +171,7 @@ export default function BelzeMark() {
   })
 
   return (
+    <div className="mark-shift">
     <a
       ref={markRef}
       id="belze-mark"
@@ -165,8 +181,9 @@ export default function BelzeMark() {
       onContextMenu={(event) => event.preventDefault()}
       onClick={(event) => {
         if (blocksLogoJump(event.detail, window.scrollY, window.innerHeight)) event.preventDefault()
+        else glideTo(event, 'top')
       }}
-      className="belze-mark dock-color"
+      className="belze-mark"
     >
       <svg viewBox={VIEWBOX} className="block h-full w-full overflow-visible" aria-hidden="true">
         {OFFSETS.map((offset) => (
@@ -174,5 +191,6 @@ export default function BelzeMark() {
         ))}
       </svg>
     </a>
+    </div>
   )
 }

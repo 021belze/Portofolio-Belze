@@ -9,6 +9,12 @@ export const portfolioData = {
 
   tools: ['Tool contoh satu', 'Tool contoh dua', 'Tool contoh tiga'],
 
+  principles: [
+    'Gerak itu cara ngobrol, bukan hiasan.',
+    'Tiap sentuhan harus ada jawabannya.',
+    'Mulus dulu, baru ramai.',
+  ],
+
   email: 'kamu@example.com',
 
   socials: [{ name: 'GitHub (contoh)', url: 'https://github.com' }],
@@ -36,6 +42,24 @@ export const portfolioData = {
       id: 'contoh-3',
       title: 'Project contoh tiga',
       year: 2025,
+      description: 'Deskripsi contoh. Ceritakan apa yang kamu buat dan bagian mana yang kamu kerjakan.',
+      tags: ['Teknologi contoh'],
+      liveUrl: '',
+      githubUrl: '',
+    },
+    {
+      id: 'contoh-4',
+      title: 'Project contoh empat',
+      year: 2024,
+      description: 'Deskripsi contoh. Ceritakan apa yang kamu buat dan bagian mana yang kamu kerjakan.',
+      tags: ['Teknologi contoh'],
+      liveUrl: '',
+      githubUrl: '',
+    },
+    {
+      id: 'contoh-5',
+      title: 'Project contoh lima',
+      year: 2024,
       description: 'Deskripsi contoh. Ceritakan apa yang kamu buat dan bagian mana yang kamu kerjakan.',
       tags: ['Teknologi contoh'],
       liveUrl: '',
