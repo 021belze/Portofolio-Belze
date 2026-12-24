@@ -14,3 +14,10 @@ test('project lengkap dan id unik', () => {
     assert.equal(typeof p.githubUrl, 'string')
   }
 })
+
+test('isi bersih dari template lama', () => {
+  assert.equal(portfolioData.personal.name, 'Belze')
+  assert.equal(portfolioData.email, 'kamu@example.com')
+  assert.doesNotMatch(JSON.stringify(portfolioData), /alex|morgan|antigravity/i)
+  assert.deepEqual(Object.keys(portfolioData).sort(), ['about', 'email', 'personal', 'projects', 'socials', 'tools'])
+})
