@@ -5,7 +5,12 @@ import { MOTION_WIDE, SCRUB } from '../motion/media'
 import ProjectCard from './ProjectCard'
 import ProjectDialog from './ProjectDialog'
 
-const TONES = ['bg-sun text-black', 'bg-cobalt text-white', 'bg-coral text-black', 'bg-sky text-black']
+const TONES = [
+  'bg-sun text-black [--art:#1f3bff] [--side:#0b1a8c]',
+  'bg-cobalt text-white [--art:#ffc21a] [--side:#0b1a8c]',
+  'bg-coral text-black [--art:#ffffff] [--side:#a8321a]',
+  'bg-sky text-black [--art:#ff6a45] [--side:#a8321a]',
+]
 const toneOf = (index) => TONES[index % TONES.length]
 
 // Layar lebar: scroll ke bawah menggeser kartu ke samping. Layar kecil: geser pakai jari.
@@ -16,6 +21,7 @@ export default function Projects() {
   const trackRef = useRef(null)
   const barRef = useRef(null)
   const [selected, setSelected] = useState(null)
+  const [current, setCurrent] = useState(0)
 
   useGSAP(
     () => {
@@ -40,7 +46,10 @@ export default function Projects() {
               end: () => `+=${distance()}`,
               scrub: SCRUB,
               invalidateOnRefresh: true,
-              onUpdate: (self) => skewTo(gsap.utils.clamp(-5, 5, self.getVelocity() / -350)),
+              onUpdate: (self) => {
+                skewTo(gsap.utils.clamp(-5, 5, self.getVelocity() / -350))
+                setCurrent(Math.round(self.progress * (projects.length - 1)))
+              },
             },
           })
           .fromTo(track, { x: 0 }, { x: () => -distance() }, 0)
@@ -65,17 +74,24 @@ export default function Projects() {
     window.scrollTo(0, top + gsap.utils.clamp(0, room, card.offsetLeft - 80))
   }
 
+  // Geser jari di layar kecil: hitung kartu yang sedang di tengah
+  const onSwipe = (event) => {
+    const { scrollLeft, scrollWidth, clientWidth } = event.currentTarget
+    const room = scrollWidth - clientWidth
+    if (room > 0) setCurrent(Math.round((scrollLeft / room) * (projects.length - 1)))
+  }
+
   return (
     <section ref={rootRef} id="project" className="projects bg-deep text-white">
       <div className="projects-stage">
         <div className="flex items-end justify-between gap-6 px-gutter">
           <h2 className="card-title !mb-0">Project</h2>
-          <p className="text-[17px] text-white/70">{projects.length} project</p>
+          <p className="text-[20px] font-semibold tabular-nums">{current + 1} dari {projects.length}</p>
         </div>
         <div className="mx-gutter mt-5 hidden h-1 bg-white/20 lg:block">
           <div ref={barRef} className="h-full origin-left bg-white" />
         </div>
-        <div ref={scrollerRef} className="projects-scroller">
+        <div ref={scrollerRef} onScroll={onSwipe} className="projects-scroller">
           <div ref={trackRef} className="projects-track">
             {projects.map((project, index) => (
               <ProjectCard
@@ -88,6 +104,11 @@ export default function Projects() {
               />
             ))}
           </div>
+        </div>
+        <div aria-hidden="true" className="flex gap-2 px-gutter lg:hidden">
+          {projects.map((project, index) => (
+            <span key={project.id} className={`h-1.5 flex-1 rounded-full ${index === current ? 'bg-white' : 'bg-white/25'}`} />
+          ))}
         </div>
       </div>
       {selected && <ProjectDialog key={selected.project.id} {...selected} tone={toneOf(selected.index)} onClose={() => setSelected(null)} />}

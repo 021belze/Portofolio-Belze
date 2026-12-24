@@ -56,8 +56,8 @@ export default function Navbar({ isDark, toggleDarkMode }) {
       <nav aria-label="Utama" className="pill">
         <div className="pill-bg" />
         <div id="nav-slot" aria-hidden="true" className="relative aspect-[536/140] w-[70px] sm:w-[92px]" />
-        <div className="absolute inset-y-0 right-14 flex items-center">
-          <div inert={mini} className="pill-links flex items-center gap-3.5 text-[15px] font-semibold sm:gap-6">
+        <div className="absolute inset-y-0 right-12 flex sm:right-14 items-center">
+          <div inert={mini} className="pill-links flex items-center gap-3 text-[15px] min-[375px]:gap-3.5 font-semibold sm:gap-6">
             {LINKS.map(([id, label]) => (
               <a
                 key={id}

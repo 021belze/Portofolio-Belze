@@ -1,13 +1,13 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../motion/gsap'
-import { ALTS } from '../motion/letters'
+import { ALTS, LETTERS } from '../motion/letters'
 import { MOTION, SCRUB } from '../motion/media'
 import { portfolioData } from '../data/portfolioData'
 import Clock from './Clock'
 import Hero from './Hero'
 import ShapeArt from './ShapeArt'
 
-const { about, tools, principles } = portfolioData
+const { about, facts, tools, principles } = portfolioData
 
 // shape = huruf mana dari B E L Z E yang jadi gambar kartu
 const CARDS = [
@@ -15,16 +15,30 @@ const CARDS = [
     id: 'siapa',
     shape: 0,
     tone: 'bg-sun text-black',
+    art: 'art-cobalt',
     title: 'Siapa Belze',
-    body: <p className="card-lead">{about}</p>,
+    body: (
+      <>
+        <p className="card-lead">{about}</p>
+        <dl className="card-facts">
+          {facts.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </>
+    ),
   },
   {
     id: 'alat',
     shape: 1,
     tone: 'bg-sky text-black',
+    art: 'art-coral',
     title: 'Yang aku pakai',
     body: (
-      <ul className="card-lead">
+      <ul className="card-tiles">
         {tools.map((tool) => <li key={tool}>{tool}</li>)}
       </ul>
     ),
@@ -33,9 +47,10 @@ const CARDS = [
     id: 'cara',
     shape: 3,
     tone: 'bg-coral text-black',
+    art: 'art-sun',
     title: 'Cara aku kerja',
     body: (
-      <ul className="card-lead space-y-3">
+      <ul className="card-rows">
         {principles.map((line) => <li key={line}>{line}</li>)}
       </ul>
     ),
@@ -44,8 +59,9 @@ const CARDS = [
     id: 'sekarang',
     shape: 4,
     tone: 'bg-deep text-white',
+    art: 'art-sun',
     title: 'Sekarang di Jakarta',
-    body: <Clock className="block text-[clamp(64px,13vw,190px)] font-extrabold leading-none tracking-tight tabular-nums" />,
+    body: <Clock withDate className="card-clock" />,
   },
 ]
 
@@ -63,19 +79,26 @@ export default function Story() {
           scrollTrigger: { trigger: rootRef.current, start: 'top top', end: 'bottom bottom', scrub: SCRUB },
         })
 
+        // Bentuk di hero menyebar dengan kecepatan berbeda, jadi terasa berlapis
+        gsap.utils.toArray('.float').forEach((el, i) => {
+          tl.fromTo(el, { yPercent: 0, rotation: 0 }, { yPercent: [-70, -50, -110, -90][i], rotation: [50, -40, 70, -60][i], duration: 1.6 }, 0)
+        })
         tl.fromTo(hero, { '--open': 1 }, { '--open': 0, duration: 0.45, ease: 'power1.inOut' }, 0.6)
 
         cards.forEach((card, i) => {
           const at = 1 + i * 1.2
           const below = [hero, ...cards.slice(0, i)]
-          const art = card.querySelector('[data-shape]')
+          const art = card.querySelector('.card-art [data-shape]')
 
           tl.fromTo(card, { yPercent: 105, rotation: 5 }, { yPercent: 0, rotation: 0, duration: 1, ease: 'power2.out' }, at)
+          tl.fromTo(card.querySelector('.card-ghost'), { yPercent: 25, rotation: -14 }, { yPercent: -12, rotation: 8, duration: 2.2 }, at)
           tl.to(art, { morphSVG: ALTS[CARDS[i].shape], duration: 0.7, ease: 'power2.inOut' }, at + 0.4)
           below.forEach((layer, j) => {
             const depth = below.length - j
             tl.to(layer, { scale: 1 - 0.045 * depth, y: -8 * Math.min(depth, 2), duration: 1 }, at)
           })
+          // Isi kartu yang sudah tertutup tidak perlu digambar lagi
+          tl.set(below.at(-1).querySelectorAll('.card-body, .card-ghost, .float'), { autoAlpha: 0 }, at + 1)
           tl.to(below.at(-1).querySelector('.shade'), { opacity: 0.35, duration: 1 }, at)
         })
 
@@ -97,10 +120,15 @@ export default function Story() {
         <Hero />
         {CARDS.map((card) => (
           <article key={card.id} className={`layer layer-card ${card.tone}`}>
+            <svg viewBox="0 0 102 140" className="card-ghost" aria-hidden="true">
+              <path d={LETTERS[card.shape]} fill="currentColor" fillRule="evenodd" />
+            </svg>
             <div className="card-body">
-              <ShapeArt index={card.shape} className="card-art" />
               <h2 className="card-title">{card.title}</h2>
-              <div className="relative">{card.body}</div>
+              <div className={`card-art ${card.art}`}>
+                <ShapeArt index={card.shape} className="h-full w-full" />
+              </div>
+              <div className="card-content">{card.body}</div>
             </div>
             <div className="shade" />
           </article>

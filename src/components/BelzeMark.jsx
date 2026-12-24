@@ -1,7 +1,8 @@
 import { useRef } from 'react'
 import { gsap, ScrollTrigger, useGSAP, glideTo } from '../motion/gsap'
 import { MOTION, STILL, SCRUB } from '../motion/media'
-import { LETTERS, ALTS, LINES, OFFSETS, VIEWBOX } from '../motion/letters'
+import { LETTERS, ALTS, LINES } from '../motion/letters'
+import BelzeWord from './BelzeWord'
 import { letterIndexAt, letterBoxes, canMorph, blocksLogoJump, shouldPlayIntro, introSeen, markIntroSeen } from '../motion/rules'
 
 function sessionStore() {
@@ -185,11 +186,7 @@ export default function BelzeMark() {
       }}
       className="belze-mark"
     >
-      <svg viewBox={VIEWBOX} className="block h-full w-full overflow-visible" aria-hidden="true">
-        {OFFSETS.map((offset) => (
-          <path key={offset} transform={`translate(${offset} 0)`} fill="currentColor" fillRule="evenodd" />
-        ))}
-      </svg>
+      <BelzeWord className="h-full w-full" />
     </a>
     </div>
   )

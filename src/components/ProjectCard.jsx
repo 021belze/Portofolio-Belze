@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { gsap } from '../motion/gsap'
 import { ALTS, LETTERS } from '../motion/letters'
 import ShapeArt from './ShapeArt'
@@ -40,11 +41,13 @@ export default function ProjectCard({ project, index, tone, onOpen, onFocus }) {
       onPointerLeave={rest}
       className={`project-card ${tone}`}
     >
-      <ShapeArt index={shape} d={ALTS[shape]} className="mx-auto min-h-0 w-full flex-1" />
-      <span className="mt-6 flex items-end justify-between gap-4 text-left">
-        <span className="text-[clamp(24px,2.4vw,34px)] font-extrabold leading-[1.05]">{project.title}</span>
-        <span className="text-[17px] font-medium">{project.year}</span>
+      <span className="flex w-full items-center justify-between text-[17px] font-semibold">
+        {project.year}
+        <ArrowUpRight size={24} aria-hidden="true" />
       </span>
+      <ShapeArt index={shape} d={ALTS[shape]} className="project-art" />
+      <span className="block text-[clamp(28px,2.5vw,38px)] font-extrabold leading-none tracking-tight">{project.title}</span>
+      <span className="mt-3 line-clamp-2 text-[16px] font-medium leading-snug">{project.description}</span>
     </button>
   )
 }

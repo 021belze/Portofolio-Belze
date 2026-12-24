@@ -7,7 +7,14 @@ export const portfolioData = {
 
   about: 'Paragraf contoh. Ceritakan di sini kamu ngerjain apa.',
 
-  tools: ['Tool contoh satu', 'Tool contoh dua', 'Tool contoh tiga'],
+  facts: [
+    ['Tinggal di', 'Jakarta'],
+    ['Fokus', 'Contoh: web interaktif'],
+    ['Lagi', 'Contoh: terbuka untuk project baru'],
+  ],
+
+  // Yang memang dipakai membuat situs ini
+  tools: ['React', 'GSAP', 'Tailwind', 'Vite', 'JavaScript', 'Git'],
 
   principles: [
     'Gerak itu cara ngobrol, bukan hiasan.',

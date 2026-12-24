@@ -20,5 +20,5 @@ test('isi bersih dari template lama', () => {
   assert.equal(portfolioData.personal.name, 'Belze')
   assert.match(portfolioData.email, /^\S+@\S+$/)
   assert.doesNotMatch(JSON.stringify(portfolioData), /alex|morgan|antigravity/i)
-  assert.deepEqual(Object.keys(portfolioData).sort(), ['about', 'email', 'personal', 'principles', 'projects', 'socials', 'tools'])
+  assert.deepEqual(Object.keys(portfolioData).sort(), ['about', 'email', 'facts', 'personal', 'principles', 'projects', 'socials', 'tools'])
 })

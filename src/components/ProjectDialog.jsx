@@ -71,7 +71,7 @@ export default function ProjectDialog({ project, index, tone, card, onClose }) {
       className={`project-dialog ${tone}`}
     >
       <div className="grid min-h-full items-center gap-10 px-gutter py-20 md:grid-cols-2">
-        <ShapeArt index={shape} className="h-[34svh] w-full md:h-[70svh]" />
+        <ShapeArt index={shape} className="h-[36svh] w-full md:h-[66svh]" />
         <div className="dialog-text">
           <h2 id="project-dialog-title" className="card-title">{project.title}</h2>
           <p className="card-lead">{project.description}</p>

@@ -1,15 +1,25 @@
 import { useEffect, useState } from 'react'
 
-const format = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' })
-const now = () => format.format(new Date())
+const ZONE = { timeZone: 'Asia/Jakarta' }
+const clock = new Intl.DateTimeFormat('id-ID', { ...ZONE, hour: '2-digit', minute: '2-digit' })
+const day = new Intl.DateTimeFormat('id-ID', { ...ZONE, weekday: 'long', day: 'numeric', month: 'long' })
+const read = () => {
+  const now = new Date()
+  return { time: clock.format(now), date: day.format(now) }
+}
 
-export default function Clock({ className }) {
-  const [time, setTime] = useState(now)
+export default function Clock({ withDate = false, className = '' }) {
+  const [now, setNow] = useState(read)
 
   useEffect(() => {
-    const id = setInterval(() => setTime(now()), 5000)
+    const id = setInterval(() => setNow(read()), 5000)
     return () => clearInterval(id)
   }, [])
 
-  return <time className={className}>{time}</time>
+  return (
+    <>
+      <time className={className}>{now.time}</time>
+      {withDate && <p className="card-lead mt-3">{now.date}</p>}
+    </>
+  )
 }
