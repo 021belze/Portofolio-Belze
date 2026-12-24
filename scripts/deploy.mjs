@@ -2,8 +2,9 @@
 // Branch yang sedang dibuka dan file kerjamu tidak disentuh.
 import { execFileSync } from 'node:child_process'
 import { rmSync } from 'node:fs'
+import { resolve } from 'node:path'
 
-const GIT_INDEX_FILE = '.git/deploy-index'
+const GIT_INDEX_FILE = resolve('.git/deploy-index')
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', env: { ...process.env, GIT_INDEX_FILE } }).trim()
 
 rmSync(GIT_INDEX_FILE, { force: true })
