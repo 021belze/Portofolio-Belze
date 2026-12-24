@@ -524,3 +524,8 @@
 @media (min-width: 1024px) {
   .project-card { width: min(46vw, 820px); }
 }
+
+/* Hindari satu kata tertinggal sendirian di baris terakhir */
+p {
+  text-wrap: pretty;
+}

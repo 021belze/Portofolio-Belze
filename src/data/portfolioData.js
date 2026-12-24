@@ -1,16 +1,17 @@
-// Isi situs. Semua yang bertanda "contoh" belum diisi data asli.
+// Isi situs. Ubah teks di sini, tampilannya ikut.
 export const portfolioData = {
   personal: {
     name: 'Belze',
-    tagline: 'Aku bikin web yang gerak waktu disentuh. Kalimat ini masih contoh.',
+    tagline: 'Aku bikin web dan aplikasi Android, sambil terus nyoba hal baru.',
   },
 
-  about: 'Paragraf contoh. Ceritakan di sini kamu ngerjain apa.',
+  about:
+    'Developer pemula yang belajar lewat eksperimen. Aku suka ngulik AI dan bahasa kode baru, lalu menjadikannya sesuatu yang bisa dipakai.',
 
   facts: [
     ['Tinggal di', 'Jakarta'],
-    ['Fokus', 'Contoh: web interaktif'],
-    ['Lagi', 'Contoh: terbuka untuk project baru'],
+    ['Fokus', 'Web (JavaScript), Android (Kotlin)'],
+    ['Status', 'Masih sekolah'],
   ],
 
   // Diambil dari repo di GitHub
@@ -22,7 +23,7 @@ export const portfolioData = {
     'Mulus dulu, baru ramai.',
   ],
 
-  email: 'kamu@example.com',
+  email: 'azriwoke@gmail.com',
 
   socials: [{ name: 'GitHub', url: 'https://github.com/021belze' }],
 

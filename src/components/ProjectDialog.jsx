@@ -28,6 +28,8 @@ export default function ProjectDialog({ project, index, tone, card, onClose }) {
       const root = document.documentElement
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       dialog.showModal()
+      // showModal memfokus link pertama dan ikut menggeser isi di layar pendek
+      dialog.scrollTop = 0
       root.style.overflow = 'hidden'
 
       if (!reduce) {
