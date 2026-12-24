@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/Portofolio-Belze/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Belze</title>
+    <meta name="description" content="Portofolio Belze, developer pemula di Jakarta yang membuat web dan aplikasi Android." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet" />
+
+    <!-- Tema dipasang sebelum CSS termuat supaya tidak berkedip -->
+    <script>
+      (function() {
+        try {
+          var savedTheme = localStorage.getItem('theme');
+          var isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.backgroundColor = isDark ? '#000000' : '#ffffff';
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/Portofolio-Belze/assets/index-B0he23-C.js"></script>
+    <link rel="stylesheet" crossorigin href="/Portofolio-Belze/assets/index-tUme3Swn.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
