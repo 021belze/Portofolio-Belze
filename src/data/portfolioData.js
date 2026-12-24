@@ -13,8 +13,8 @@ export const portfolioData = {
     ['Lagi', 'Contoh: terbuka untuk project baru'],
   ],
 
-  // Yang memang dipakai membuat situs ini
-  tools: ['React', 'GSAP', 'Tailwind', 'Vite', 'JavaScript', 'Git'],
+  // Diambil dari repo di GitHub
+  tools: ['React', 'Kotlin', 'Laravel', 'GSAP', 'Tailwind', 'Vite'],
 
   principles: [
     'Gerak itu cara ngobrol, bukan hiasan.',
@@ -24,53 +24,39 @@ export const portfolioData = {
 
   email: 'kamu@example.com',
 
-  socials: [{ name: 'GitHub (contoh)', url: 'https://github.com' }],
+  socials: [{ name: 'GitHub', url: 'https://github.com/021belze' }],
 
   projects: [
     {
-      id: 'contoh-1',
-      title: 'Project contoh satu',
+      id: 'convx',
+      title: 'Convx by Belze',
       year: 2026,
-      description: 'Deskripsi contoh. Ceritakan apa yang kamu buat dan bagian mana yang kamu kerjakan.',
-      tags: ['Teknologi contoh'],
-      liveUrl: 'https://example.com',
-      githubUrl: '',
+      description:
+        'Pemutar musik Android. Ini fork dari Convx buatan Aryan (CosmicTaser). Aku menggarap performa, perbaikan bug, dan animasinya, termasuk navbar yang melar jadi kapsul.',
+      tags: ['Kotlin', 'Jetpack Compose', 'GPL-3.0'],
+      liveLabel: 'Unduh',
+      liveUrl: 'https://github.com/021belze/Convx-belze-root/releases/latest',
+      githubUrl: 'https://github.com/021belze/Convx-belze-root',
     },
     {
-      id: 'contoh-2',
-      title: 'Project contoh dua',
-      year: 2025,
-      description: 'Deskripsi contoh. Ceritakan apa yang kamu buat dan bagian mana yang kamu kerjakan.',
-      tags: ['Teknologi contoh'],
+      id: 'toko-online',
+      title: 'Toko HP Samsung',
+      year: 2026,
+      description:
+        'Toko online untuk reseller Samsung: pilih varian, checkout satu halaman, invoice, dan lacak pesanan. Kartu utamanya menyusut saat di-scroll. Pembayarannya masih simulasi.',
+      tags: ['Laravel', 'Inertia', 'React'],
       liveUrl: '',
-      githubUrl: '',
+      githubUrl: 'https://github.com/021belze/project-toko-online-belze',
     },
     {
-      id: 'contoh-3',
-      title: 'Project contoh tiga',
-      year: 2025,
-      description: 'Deskripsi contoh. Ceritakan apa yang kamu buat dan bagian mana yang kamu kerjakan.',
-      tags: ['Teknologi contoh'],
+      id: 'portofolio',
+      title: 'Web ini',
+      year: 2026,
+      description:
+        'Portofolio yang lagi kamu buka. Lima huruf BELZE digambar sendiri, lalu dipakai terus: jadi logo, gambar kartu, sampai penutup halaman.',
+      tags: ['React', 'GSAP', 'Tailwind'],
       liveUrl: '',
-      githubUrl: '',
-    },
-    {
-      id: 'contoh-4',
-      title: 'Project contoh empat',
-      year: 2024,
-      description: 'Deskripsi contoh. Ceritakan apa yang kamu buat dan bagian mana yang kamu kerjakan.',
-      tags: ['Teknologi contoh'],
-      liveUrl: '',
-      githubUrl: '',
-    },
-    {
-      id: 'contoh-5',
-      title: 'Project contoh lima',
-      year: 2024,
-      description: 'Deskripsi contoh. Ceritakan apa yang kamu buat dan bagian mana yang kamu kerjakan.',
-      tags: ['Teknologi contoh'],
-      liveUrl: '',
-      githubUrl: '',
+      githubUrl: 'https://github.com/021belze/Portofolio-Belze',
     },
   ],
 }

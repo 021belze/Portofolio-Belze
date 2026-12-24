@@ -18,7 +18,7 @@ export default function ProjectDialog({ project, index, tone, card, onClose }) {
   const dialogRef = useRef(null)
   const shape = index % ALTS.length
   const links = [
-    ['Demo', project.liveUrl],
+    [project.liveLabel ?? 'Demo', project.liveUrl],
     ['Kode', project.githubUrl],
   ].filter(([, url]) => url)
 

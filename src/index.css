@@ -519,3 +519,8 @@
 @media (max-width: 767px) and (max-height: 700px) {
   .float-1 { --s: 22vw; }
 }
+
+/* Project sedikit, jadi kartunya lebar supaya tetap ada jarak geser */
+@media (min-width: 1024px) {
+  .project-card { width: min(46vw, 820px); }
+}
